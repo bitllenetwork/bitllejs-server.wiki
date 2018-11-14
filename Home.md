@@ -311,7 +311,7 @@ curl  http://localhost:8008/api/v1/accounts/0xA2329b4251cc6d06476Aa9AcE7133a7A5e
 ### Перевод токенов
 Перевод токенов от пользователя к пользователю. При указании параметра `mint = 1` происходит эмиссия токенов на адрес указанного пользователя.
 
-Следует учитывать комиссию (актуальный размер которой можно получить при помощи метода [/api/v1/info/fee](#Получение-размера-комиссии)). Комиссия будет прибавляться к сумме перевода.
+Следует учитывать комиссию (актуальный размер которой можно получить при помощи метода [/api/v1/info/fee](##user-content-Получение-размера-комиссии)). Комиссия будет прибавляться к сумме перевода.
 
 В случае простого перевода, баланс отправителя должен быть не меньше суммы: сумма перевода + размер комиссии.
 
@@ -393,14 +393,10 @@ curl http://localhost:8008/api/v1/accounts/0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC
 Постраничный вывод данных.
 Доступна сортировка.
 
-(необязательно) Актуализация баланса (для заявки на обмен)  
-
 Приватный метод.
 
 #### HTTP запрос
 `GET http://localhost:8008/api/v1/transactions`
-
-`GET GET http://localhost:8008/api/v1/transactions/update` - актуализация баланса заявок на обмен
 
 #### Параметры запроса
 
@@ -409,8 +405,8 @@ curl http://localhost:8008/api/v1/accounts/0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC
 Параметр | Тип данных |  Обязательное | Описание
 --------- | ------- | ----------- | -----
 page | Integer | нет | Номер страницы 
-status, type | String | нет | [параметры фильтрации](#Параметры-фильтрации) 
-sort | String | нет | [параметры сортировки](#Параметры-сортировки) 
+status, type | String | нет | [параметры фильтрации](#user-content-Параметры-фильтрации) 
+sort | String | нет | [параметры сортировки](#user-content-Параметры-сортировки) 
 
 #### Параметры фильтрации
 Возможно использование фильтрации по нескольким значениям (разделитель - запятая)
@@ -471,37 +467,33 @@ curl http://localhost:8008/api/v1/transactions
 ```
 [
     {
-        "id": 21,
+        "id": 92,
         "externalId": "7",
-        "type": "exchange_order",
-        "tx": "{\"v\":28,\"Dv\":27,\"rs\":[\"0x86bdddc8ed91afade0ebc8a66b2c94bfd271d60892c5bea1c28f08d5ef2f62b0\",\"0x41440c3174dcbae239987d77c9d1055969f78549fe6b58fd5839daa0a1bb60e5\",\"0x9c232d82b5d0c563dcdda21665453fe9beb972161831d950dbf8001c4ef11953\",\"0x2e305d92ce876d22185da22b8db3313e968a417758920ab2948d957c244ef83c\"],\"u256\":[1541776001609,\"150000\",\"1000000000000000000\",\"5\",\"10000000000000000\"],\"tknSell\":\"0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC5418e\",\"tknBuy\":\"0x676C43dFF0B3D440787c2c4eed43E5EAe1aBF243\"}",
-        "status": "approved",
-        "status_sended": 1,
-        "status_executed": 1,
-        "hash": "0x01972d9d20eb435ddc8d64019c9e99dc3c57e6dac7cd82bbb24a2663d24281e8",
-        "nonce": 4831,
-        "cell": 0,
-        "balance": "0.000000000000000000",
+        "type": "transfer",
+        "tx": "{\"token\":\"0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC5418e\",\"to\":\"0x676C43dFF0B3D440787c2c4eed43E5EAe1aBF243\",\"amount\":\"1000000000000000000\",\"fee\":10000000000000000,\"nonce\":1541937481602,\"v\":28,\"r\":\"0x8fb05b9ba8ea1d941aa926f83fa93c81f69b447325b3de9f2ed15477a486e576\",\"s\":\"0x155b30ded6060696c0b7740bb92489b7c85a622c37556213fa1e86f34784fe33\"}",
+        "status": "prepare",
+        "status_sended": null,
+        "status_executed": null,
+        "hash": null,
+        "nonce": null,
         "errors": "",
-        "updated_at": "2018-11-09 16:09:02",
-        "created_at": "2018-11-09 16:06:41"
+        "updated_at": "2018-11-11 12:58:00",
+        "created_at": "2018-11-11 12:58:00"
     },
-    {
-        "id": 22,
-        "externalId": "7",
-        "type": "exchange_order",
-        "tx": "{\"v\":28,\"Dv\":28,\"rs\":[\"0x2f4c894ad6fd4c6a589175c55d6041e70214a528fe4df24600abda047998e186\",\"0x390025e3e07427e419d7aebbaa5c49f037d96b50095be8bab651736875b7f01e\",\"0x62dfbbbefa13d22d2376d5f68689a63d357213a0dece2eec9df4d7e3d64c5c0c\",\"0x196168b5ce73df3c23a3e2689985e3239b422c645592bc97c5f13bf7791692c8\"],\"u256\":[1541776224215,\"150000\",\"1000000000000000000\",\"6\",\"10000000000000000\"],\"tknSell\":\"0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC5418e\",\"tknBuy\":\"0x676C43dFF0B3D440787c2c4eed43E5EAe1aBF243\"}",
-        "status": "approved",
-        "status_sended": 1,
-        "status_executed": 1,
-        "hash": "0x9550758a63461d4811c8110157c4a5144124ef8703013cd5f5ac448fe9b6f3d7",
-        "nonce": 4832,
-        "cell": 6,
-        "balance": "1.000000000000000000",
-        "errors": "",
-        "updated_at": "2018-11-09 16:12:24",
-        "created_at": "2018-11-09 16:10:24"
-    }
+   {
+       "id": 93,
+       "externalId": "7",
+       "type": "transfer",
+       "tx": "{\"token\":\"0x9564fE83aCf1C4dDE9F68399b8B6BF6BfBC5418e\",\"to\":\"0x676C43dFF0B3D440787c2c4eed43E5EAe1aBF243\",\"amount\":\"1000000000000000000\",\"fee\":10000000000000000,\"nonce\":1541937481602,\"v\":28,\"r\":\"0x8fb05b9ba8ea1d941aa926f83fa93c81f69b447325b3de9f2ed15477a486e576\",\"s\":\"0x155b30ded6060696c0b7740bb92489b7c85a622c37556213fa1e86f34784fe33\"}",
+       "status": "prepare",
+       "status_sended": null,
+       "status_executed": null,
+       "hash": null,
+       "nonce": null,
+       "errors": "",
+       "updated_at": "2018-11-11 12:58:00",
+       "created_at": "2018-11-11 12:58:00"
+   }
 ]
 ```
 
@@ -530,8 +522,6 @@ curl http://localhost:8008/api/v1/transactions?sort=-created_at
 
 #### HTTP запрос
 `GET http://localhost:8008/api/v1/transactions/:id`
-
-`GET GET http://localhost:8008/api/v1/transactions/:id/update` - актуализация баланса заявки на обмен
 
 #### Параметры запроса
 
